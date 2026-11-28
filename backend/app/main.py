@@ -25,7 +25,15 @@ app.add_middleware(
     allow_origins=cors_origins if allow_creds else ["*"],
     allow_credentials=allow_creds,
     allow_methods=["GET", "POST", "OPTIONS"],
-    allow_headers=["*"],
+    # Explicit allowlist (OWASP: never wildcard headers with credentials)
+    allow_headers=[
+        "Accept",
+        "Accept-Language",
+        "Authorization",
+        "Content-Type",
+        "Cache-Control",
+        "X-Requested-With",
+    ],
 )
 
 # In-memory sliding-window IP rate limiters

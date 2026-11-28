@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import {
   CurrentAQIResponse,
   DailyPlanResponse,
@@ -118,7 +118,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   };
 
-  const refreshAllData = async () => {
+  const refreshAllData = useCallback(async () => {
     setLoadingAQI(true);
     setLoadingPlan(true);
     try {
@@ -140,12 +140,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setLoadingAQI(false);
       setLoadingPlan(false);
     }
-  };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.lat, location.lon, location.name, isDemoMode]);
 
   useEffect(() => {
     localStorage.setItem('aethera_location', JSON.stringify(location));
     refreshAllData();
-  }, [location, isDemoMode]);
+  }, [location, isDemoMode, refreshAllData]);
 
   useEffect(() => {
     // Regenerate plan when household vulnerabilities change

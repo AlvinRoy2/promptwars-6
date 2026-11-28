@@ -111,11 +111,12 @@ export const GenAIAssistantView: React.FC = () => {
       </div>
 
       {/* Suggested Starter Queries */}
-      <div className="flex flex-wrap gap-2 pt-2">
+      <div className="flex flex-wrap gap-2 pt-2" role="group" aria-label="Suggested questions to ask Aethera">
         {SUGGESTED_QUERIES.map((q, idx) => (
           <button
             key={idx}
             onClick={() => handleSend(q)}
+            aria-label={`Ask: ${q}`}
             className="text-xs bg-background-secondary border border-charcoal-border hover:border-forest/60 text-charcoal px-3 py-1.5 rounded-full transition-all active:scale-95 text-left"
           >
             💬 {q}
@@ -125,7 +126,13 @@ export const GenAIAssistantView: React.FC = () => {
 
       {/* Chat Thread Container */}
       <div className="bg-background-secondary rounded-2xl border border-charcoal-border/70 p-4 sm:p-6 shadow-card min-h-[480px] flex flex-col justify-between">
-        <div className="space-y-6 overflow-y-auto max-h-[560px] pr-2">
+        <div
+          className="space-y-6 overflow-y-auto max-h-[560px] pr-2"
+          role="log"
+          aria-label="Aethera AI conversation"
+          aria-live="polite"
+          aria-atomic="false"
+        >
           {messages.map((msg, index) => {
             const isUser = msg.role === 'user';
 
@@ -202,14 +209,19 @@ export const GenAIAssistantView: React.FC = () => {
           })}
 
           {loading && (
-            <div className="flex space-x-3.5 items-center text-xs text-charcoal-muted">
+            <div
+              className="flex space-x-3.5 items-center text-xs text-charcoal-muted"
+              role="status"
+              aria-label="Aethera is thinking, cross-referencing environmental guidelines"
+              aria-live="polite"
+            >
               <div className="w-8 h-8 rounded-xl bg-forest flex items-center justify-center text-background animate-pulse">
-                <Sparkles className="w-4 h-4 text-emerald-300" />
+                <Sparkles className="w-4 h-4 text-emerald-300" aria-hidden="true" />
               </div>
               <div className="bg-background border border-charcoal-border p-3 rounded-2xl flex items-center space-x-2">
-                <div className="w-2 h-2 rounded-full bg-forest animate-bounce" />
-                <div className="w-2 h-2 rounded-full bg-forest animate-bounce delay-100" />
-                <div className="w-2 h-2 rounded-full bg-forest animate-bounce delay-200" />
+                <div className="w-2 h-2 rounded-full bg-forest animate-bounce" aria-hidden="true" />
+                <div className="w-2 h-2 rounded-full bg-forest animate-bounce delay-100" aria-hidden="true" />
+                <div className="w-2 h-2 rounded-full bg-forest animate-bounce delay-200" aria-hidden="true" />
                 <span className="text-xs font-medium">Cross-referencing environmental & pulmonary guidelines...</span>
               </div>
             </div>
