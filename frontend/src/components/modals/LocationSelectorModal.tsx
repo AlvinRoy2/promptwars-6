@@ -46,6 +46,7 @@ export const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({ is
           </div>
           <button
             onClick={onClose}
+            aria-label="Close location selector"
             className="text-xs font-bold text-charcoal-muted hover:text-charcoal px-2 py-1 rounded hover:bg-background-secondary"
           >
             ✕
@@ -54,8 +55,12 @@ export const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({ is
 
         {/* Search Bar */}
         <div className="my-4 relative">
-          <Search className="w-4 h-4 text-charcoal-muted absolute left-3 top-3" />
+          <label htmlFor="location-search-input" className="sr-only">
+            Search monitored city or region
+          </label>
+          <Search className="w-4 h-4 text-charcoal-muted absolute left-3 top-3" aria-hidden="true" />
           <input
+            id="location-search-input"
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -75,10 +80,11 @@ export const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({ is
               const isSelected = location.name === c.name;
 
               return (
-                <div
+                <button
+                  type="button"
                   key={c.name}
                   onClick={() => handleSelect(c)}
-                  className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
+                  className={`w-full p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between text-left ${
                     isSelected
                       ? 'bg-forest-soft border-forest text-forest font-bold'
                       : 'bg-background-secondary border-charcoal-border/60 hover:border-forest/40 text-charcoal'
@@ -95,7 +101,7 @@ export const LocationSelectorModal: React.FC<LocationSelectorModalProps> = ({ is
                   </div>
 
                   {isSelected && <Check className="w-4 h-4 text-forest" />}
-                </div>
+                </button>
               );
             })}
           </div>

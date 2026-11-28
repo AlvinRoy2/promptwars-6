@@ -20,7 +20,7 @@ interface AppContextType {
   setLocation: (loc: LocationInfo) => void;
   household: HouseholdProfile;
   setHousehold: (profile: HouseholdProfile) => void;
-  updateHousehold: (key: keyof HouseholdProfile, value: any) => void;
+  updateHousehold: <K extends keyof HouseholdProfile>(key: K, value: HouseholdProfile[K]) => void;
   aqiData: CurrentAQIResponse | null;
   dailyPlan: DailyPlanResponse | null;
   impactData: ImpactSummaryResponse | null;
@@ -110,7 +110,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }, 4000);
   };
 
-  const updateHousehold = (key: keyof HouseholdProfile, value: any) => {
+  const updateHousehold = <K extends keyof HouseholdProfile>(key: K, value: HouseholdProfile[K]) => {
     setHousehold((prev) => {
       const updated = { ...prev, [key]: value };
       localStorage.setItem('aethera_household', JSON.stringify(updated));

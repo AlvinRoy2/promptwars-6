@@ -110,7 +110,10 @@ export const PollutantGrid: React.FC<PollutantGridProps> = ({ pollutants, weathe
             </div>
 
             <button
+              type="button"
               onClick={() => setShowInversionDetail(!showInversionDetail)}
+              aria-expanded={showInversionDetail}
+              aria-controls="thermal-inversion-explanation"
               className="text-xs text-forest hover:text-forest-light underline font-medium flex items-center space-x-1"
             >
               <span>{showInversionDetail ? 'Hide Physics' : 'Explain Physics'}</span>
@@ -121,7 +124,7 @@ export const PollutantGrid: React.FC<PollutantGridProps> = ({ pollutants, weathe
 
         {/* Expandable Explanation & Scientific Diagram of Thermal Inversion */}
         {showInversionDetail && (
-          <div className="mt-4 pt-4 border-t border-forest/20 text-xs text-charcoal leading-relaxed bg-background/60 p-5 rounded-xl space-y-4">
+          <div id="thermal-inversion-explanation" className="mt-4 pt-4 border-t border-forest/20 text-xs text-charcoal leading-relaxed bg-background/60 p-5 rounded-xl space-y-4">
             <div>
               <h4 className="font-serif text-base font-bold text-forest mb-1">What is Winter Thermal Inversion?</h4>
               <p className="mb-2">

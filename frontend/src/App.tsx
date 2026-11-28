@@ -32,6 +32,14 @@ export const AppContent: React.FC = () => {
           onOpenHousehold={() => setIsHouseholdModalOpen(true)}
         />
 
+        {/* Skip to Main Content Link (WCAG 2.4.1 Bypass Blocks) */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-forest focus:text-white focus:rounded-xl focus:shadow-lg focus:outline-none"
+        >
+          Skip to main content
+        </a>
+
         {/* Global Toast Notification */}
         <AnimatePresence>
           {toastMessage && (
@@ -52,7 +60,7 @@ export const AppContent: React.FC = () => {
         </AnimatePresence>
 
         {/* Main Content View Switcher with AnimatePresence */}
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <main id="main-content" tabIndex={-1} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 outline-none">
           <AnimatePresence mode="wait">
             {activeTab === 'home' && (
               <motion.div key="home" variants={PAGE_VARIANTS} initial="initial" animate="animate" exit="exit">

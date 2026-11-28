@@ -136,6 +136,10 @@ export const DailyPlanView: React.FC = () => {
                         <div className="flex items-start space-x-3.5">
                           {/* Tactile Completion Checkbox */}
                           <motion.button
+                            type="button"
+                            role="checkbox"
+                            aria-checked={isDone}
+                            aria-label={`Mark task "${rec.title}" as ${isDone ? 'incomplete' : 'complete'}`}
                             onClick={() => toggleAction(rec.id)}
                             whileTap={{ scale: 0.80 }}
                             whileHover={{ scale: 1.1 }}

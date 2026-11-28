@@ -1,8 +1,10 @@
+import os
 import time
 from collections import defaultdict
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
 from app.core.config import settings
 from app.api.router import api_router
 
@@ -14,28 +16,36 @@ app = FastAPI(
     redoc_url="/redoc"
 )
 
-# CORS configuration
+# Secure CORS configuration (strict credential compliance with RFC 6454 / OWASP)
+allow_creds = "*" not in settings.CORS_ORIGINS
+cors_origins = [o for o in settings.CORS_ORIGINS if o != "*"] if allow_creds else ["*"]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.CORS_ORIGINS,
-    allow_credentials=True,
+    allow_origins=cors_origins if allow_creds else ["*"],
+    allow_credentials=allow_creds,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 
-# In-memory sliding-window IP rate limiter for AI chat endpoint
+# In-memory sliding-window IP rate limiters
 _AI_REQUEST_TIMESTAMPS = defaultdict(list)
+_GENERAL_REQUEST_TIMESTAMPS = defaultdict(list)
 _MAX_AI_REQS_PER_MINUTE = 20
+_MAX_GENERAL_REQS_PER_MINUTE = 180
 
 @app.middleware("http")
 async def security_and_performance_middleware(request: Request, call_next):
+    """
+    Enterprise security and performance middleware.
+    Applies sliding-window rate limiting, OWASP defensive headers, and timing metrics.
+    """
     client_ip = request.client.host if request.client else "127.0.0.1"
     now = time.time()
 
     # Rate limiting for AI chat endpoint
     if request.url.path.endswith("/ai/chat") and request.method == "POST":
         timestamps = _AI_REQUEST_TIMESTAMPS[client_ip]
-        # Purge timestamps older than 60 seconds
         _AI_REQUEST_TIMESTAMPS[client_ip] = [t for t in timestamps if now - t < 60]
         if len(_AI_REQUEST_TIMESTAMPS[client_ip]) >= _MAX_AI_REQS_PER_MINUTE:
             return JSONResponse(
@@ -45,17 +55,39 @@ async def security_and_performance_middleware(request: Request, call_next):
                 }
             )
         _AI_REQUEST_TIMESTAMPS[client_ip].append(now)
+    else:
+        # General API endpoint rate limiting (DDoS and scrape protection)
+        general_ts = _GENERAL_REQUEST_TIMESTAMPS[client_ip]
+        _GENERAL_REQUEST_TIMESTAMPS[client_ip] = [t for t in general_ts if now - t < 60]
+        if len(_GENERAL_REQUEST_TIMESTAMPS[client_ip]) >= _MAX_GENERAL_REQS_PER_MINUTE:
+            return JSONResponse(
+                status_code=429,
+                content={
+                    "detail": "Rate limit exceeded. Too many requests. Please slow down."
+                }
+            )
+        _GENERAL_REQUEST_TIMESTAMPS[client_ip].append(now)
 
     start_time = time.time()
     response = await call_next(request)
     process_time = time.time() - start_time
 
-    # Performance and Security Headers
+    # Comprehensive OWASP Performance and Security Headers
     response.headers["X-Process-Time"] = f"{process_time:.4f}s"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["X-XSS-Protection"] = "1; mode=block"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains; preload"
+    response.headers["Permissions-Policy"] = "geolocation=(self), camera=(), microphone=(), interest-cohort=()"
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; "
+        "script-src 'self' 'unsafe-inline' https:; "
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+        "font-src 'self' https://fonts.gstatic.com; "
+        "img-src 'self' data: https:; "
+        "connect-src 'self' https:;"
+    )
     return response
 
 # Include API v1 router
@@ -63,6 +95,7 @@ app.include_router(api_router, prefix=settings.API_V1_STR)
 
 @app.get("/health", tags=["Health"])
 async def health_check():
+    """Health status probe for container orchestrators and monitoring agents."""
     return {
         "status": "healthy",
         "app": settings.PROJECT_NAME,
@@ -71,10 +104,6 @@ async def health_check():
     }
 
 # Mount frontend static build if available (production & Docker mode)
-import os
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
-
 STATIC_DIR = os.getenv("STATIC_DIR")
 if not STATIC_DIR:
     candidates = [
@@ -107,6 +136,7 @@ if STATIC_DIR and os.path.isdir(STATIC_DIR):
 else:
     @app.get("/", tags=["Root"])
     async def root():
+        """Root API metadata and available hypermedia endpoints."""
         return {
             "message": "Welcome to AETHERA — Winter Smog & Community Air Resilience API",
             "documentation": "/docs",

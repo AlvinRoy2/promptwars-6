@@ -35,6 +35,7 @@ export const HouseholdConfigModal: React.FC<HouseholdConfigModalProps> = ({ isOp
           </div>
           <button
             onClick={onClose}
+            aria-label="Close household settings"
             className="text-xs font-bold text-charcoal-muted hover:text-charcoal px-2 py-1 rounded hover:bg-background-secondary"
           >
             ✕
@@ -52,9 +53,12 @@ export const HouseholdConfigModal: React.FC<HouseholdConfigModalProps> = ({ isOp
           </span>
 
           {/* Children */}
-          <div
+          <button
+            type="button"
+            role="switch"
+            aria-checked={household.has_children}
             onClick={() => toggle('has_children')}
-            className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
+            className={`w-full text-left p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
               household.has_children
                 ? 'bg-forest-soft border-forest'
                 : 'bg-background-secondary border-charcoal-border/60 hover:border-forest/40'
@@ -74,12 +78,15 @@ export const HouseholdConfigModal: React.FC<HouseholdConfigModalProps> = ({ isOp
             >
               {household.has_children && <Check className="w-3.5 h-3.5" />}
             </div>
-          </div>
+          </button>
 
           {/* Asthmatics / Cardiac */}
-          <div
+          <button
+            type="button"
+            role="switch"
+            aria-checked={household.has_respiratory}
             onClick={() => toggle('has_respiratory')}
-            className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
+            className={`w-full text-left p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
               household.has_respiratory
                 ? 'bg-forest-soft border-forest'
                 : 'bg-background-secondary border-charcoal-border/60 hover:border-forest/40'
@@ -99,12 +106,15 @@ export const HouseholdConfigModal: React.FC<HouseholdConfigModalProps> = ({ isOp
             >
               {household.has_respiratory && <Check className="w-3.5 h-3.5" />}
             </div>
-          </div>
+          </button>
 
           {/* Elderly */}
-          <div
+          <button
+            type="button"
+            role="switch"
+            aria-checked={household.has_elderly}
             onClick={() => toggle('has_elderly')}
-            className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
+            className={`w-full text-left p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
               household.has_elderly
                 ? 'bg-forest-soft border-forest'
                 : 'bg-background-secondary border-charcoal-border/60 hover:border-forest/40'
@@ -124,16 +134,19 @@ export const HouseholdConfigModal: React.FC<HouseholdConfigModalProps> = ({ isOp
             >
               {household.has_elderly && <Check className="w-3.5 h-3.5" />}
             </div>
-          </div>
+          </button>
         </div>
 
         {/* Commute Mode Selector */}
         <div className="my-5">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted block mb-2">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-charcoal-muted block mb-2" id="commute-mode-label">
             Primary Daily Commute Mode
           </span>
-          <div className="grid grid-cols-2 gap-2 text-xs">
+          <div className="grid grid-cols-2 gap-2 text-xs" role="radiogroup" aria-labelledby="commute-mode-label">
             <button
+              type="button"
+              role="radio"
+              aria-checked={household.commute_mode === 'car'}
               onClick={() => setCommute('car')}
               className={`p-3 rounded-xl border flex items-center space-x-2 transition-all ${
                 household.commute_mode === 'car'
@@ -145,6 +158,9 @@ export const HouseholdConfigModal: React.FC<HouseholdConfigModalProps> = ({ isOp
               <span>Solo Car</span>
             </button>
             <button
+              type="button"
+              role="radio"
+              aria-checked={household.commute_mode === 'public_transit'}
               onClick={() => setCommute('public_transit')}
               className={`p-3 rounded-xl border flex items-center space-x-2 transition-all ${
                 household.commute_mode === 'public_transit'
@@ -156,6 +172,9 @@ export const HouseholdConfigModal: React.FC<HouseholdConfigModalProps> = ({ isOp
               <span>Metro / Rail</span>
             </button>
             <button
+              type="button"
+              role="radio"
+              aria-checked={household.commute_mode === 'motorcycle'}
               onClick={() => setCommute('motorcycle')}
               className={`p-3 rounded-xl border flex items-center space-x-2 transition-all ${
                 household.commute_mode === 'motorcycle'
@@ -167,6 +186,9 @@ export const HouseholdConfigModal: React.FC<HouseholdConfigModalProps> = ({ isOp
               <span>Two-Wheeler</span>
             </button>
             <button
+              type="button"
+              role="radio"
+              aria-checked={household.commute_mode === 'active'}
               onClick={() => setCommute('active')}
               className={`p-3 rounded-xl border flex items-center space-x-2 transition-all ${
                 household.commute_mode === 'active'
@@ -182,9 +204,12 @@ export const HouseholdConfigModal: React.FC<HouseholdConfigModalProps> = ({ isOp
 
         {/* Habits */}
         <div className="space-y-2 mb-6">
-          <div
+          <button
+            type="button"
+            role="switch"
+            aria-checked={household.outdoor_exercise}
             onClick={() => toggle('outdoor_exercise')}
-            className="p-3 bg-background-secondary rounded-xl border border-charcoal-border/60 flex items-center justify-between cursor-pointer"
+            className="w-full text-left p-3 bg-background-secondary rounded-xl border border-charcoal-border/60 flex items-center justify-between cursor-pointer"
           >
             <div className="flex items-center space-x-2.5">
               <Dumbbell className="w-4 h-4 text-forest" />
@@ -197,7 +222,7 @@ export const HouseholdConfigModal: React.FC<HouseholdConfigModalProps> = ({ isOp
             >
               {household.outdoor_exercise && <Check className="w-3 h-3" />}
             </div>
-          </div>
+          </button>
         </div>
 
         <div className="pt-4 border-t border-charcoal-border/50 flex justify-end space-x-3">

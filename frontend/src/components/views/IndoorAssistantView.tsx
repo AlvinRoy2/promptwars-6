@@ -311,10 +311,14 @@ export const IndoorAssistantView: React.FC = () => {
             const isDone = completedAudits.includes(item.id);
 
             return (
-              <div
+              <button
+                type="button"
+                role="checkbox"
+                aria-checked={isDone}
+                aria-label={`Room audit: ${item.room} - ${item.title}`}
                 key={item.id}
                 onClick={() => toggleAudit(item.id)}
-                className={`p-5 rounded-2xl border transition-all cursor-pointer ${
+                className={`w-full text-left p-5 rounded-2xl border transition-all cursor-pointer ${
                   isDone
                     ? 'bg-emerald-50/70 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-700/60'
                     : 'bg-background border-charcoal-border hover:border-forest/40'
@@ -344,7 +348,7 @@ export const IndoorAssistantView: React.FC = () => {
                     </div>
                   </div>
                 </div>
-              </div>
+              </button>
             );
           })}
         </div>
