@@ -1,0 +1,39 @@
+# ==============================================================================
+# .dockerignore — AETHERA Container Build Exclusions
+# Prevents host artifacts and secrets from being copied into the container context
+# ==============================================================================
+
+# Git metadata
+.git/
+.gitignore
+
+# Environment & Secrets (Never bake .env into image layers)
+.env
+.env.*
+!.env.example
+
+# Python cache & virtual environments
+**/venv/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/.pytest_cache/
+**/.coverage/
+**/htmlcov/
+
+# Node.js dependencies & builds
+**/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# System & IDE files
+.DS_Store
+Thumbs.db
+**/.vscode/
+**/.idea/
+
+# Local batch execution scripts and logs
+**/*.bat
+**/*.log
+scratch/

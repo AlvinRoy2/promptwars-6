@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm Ivory & Deep Forest Light Palette */
+    --bg-default: 251 249 245;            /* #FBF9F5 */
+    --bg-secondary: 244 240 230;          /* #F4F0E6 */
+    --bg-tertiary: 234 228 213;           /* #EAE4D5 */
+    --color-forest: 19 46 32;             /* #132E20 Deep editorial forest */
+    --color-forest-light: 29 69 49;       /* #1D4531 */
+    --color-forest-dark: 12 31 21;        /* #0C1F15 */
+    --color-forest-soft: 234 240 236;     /* #EAF0EC */
+    --color-teal: 36 92 85;               /* #245C55 */
+    --color-teal-soft: 237 245 244;       /* #EDF5F4 */
+    --color-amber: 200 97 42;             /* #C8612A */
+    --color-amber-soft: 250 240 232;      /* #FAF0E8 */
+    --color-charcoal: 20 23 22;           /* #141716 Primary readable text */
+    --color-charcoal-muted: 74 82 77;     /* #4A524D Body & subtitle */
+    --color-charcoal-light: 114 125 119;  /* #727D77 Subtle caption */
+    --color-charcoal-border: 217 212 199; /* #D9D4C7 Card border */
+  }
+
+  .dark {
+    /* Midnight Obsidian & Emerald Dark Palette */
+    --bg-default: 17 23 20;               /* #111714 Midnight forest black canvas */
+    --bg-secondary: 25 36 31;             /* #19241F Elevated card surface */
+    --bg-tertiary: 34 50 43;              /* #22322B Input & popover surface */
+    --color-forest: 67 160 111;           /* #43A06F Vibrant emerald forest heading */
+    --color-forest-light: 91 194 139;     /* #5BC28B Bright mint accent */
+    --color-forest-dark: 36 92 62;        /* #245C3E */
+    --color-forest-soft: 27 51 39;        /* #1B3327 Forest chip badge */
+    --color-teal: 66 178 162;             /* #42B2A2 Luminescent teal */
+    --color-teal-soft: 24 56 50;          /* #183832 */
+    --color-amber: 240 128 68;            /* #F08044 Bright warm amber */
+    --color-amber-soft: 61 34 20;         /* #3D2214 */
+    --color-charcoal: 241 245 243;        /* #F1F5F3 High-contrast off-white heading & copy */
+    --color-charcoal-muted: 161 172 166;  /* #A1ACA6 Silver-sage body copy (contrast > 7:1) */
+    --color-charcoal-light: 130 144 137;  /* #829089 Subtle caption */
+    --color-charcoal-border: 44 62 53;    /* #2C3E35 Crisp card border */
+  }
+
+  html {
+    color-scheme: light;
+    background-color: rgb(var(--bg-default));
+    color: rgb(var(--color-charcoal));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: rgb(var(--bg-default));
+    color: rgb(var(--color-charcoal));
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg-secondary));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-charcoal-border));
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-charcoal-light));
+}
+
+/* Proper Typography in Light and Dark Modes */
+.dark h1,
+.dark h2,
+.dark h3 {
+  letter-spacing: -0.015em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.dark .font-serif {
+  font-feature-settings: "liga", "kern", "dlig";
+}
+
+.dark ::selection {
+  background-color: rgba(67, 160, 111, 0.4);
+  color: rgb(241 245 243);
+}
+
+::selection {
+  background-color: rgba(36, 92, 85, 0.2);
+  color: rgb(19, 46, 32);
+}
