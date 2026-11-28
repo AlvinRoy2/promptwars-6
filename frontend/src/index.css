@@ -102,3 +102,15 @@
   background-color: rgba(36, 92, 85, 0.2);
   color: rgb(19, 46, 32);
 }
+
+/* WCAG 2.3.3 — Respect prefers-reduced-motion for all CSS transitions/animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
